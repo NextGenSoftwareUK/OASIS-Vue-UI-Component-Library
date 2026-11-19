@@ -141,3 +141,8 @@ export { default as SearchSeeds }      from './components/Seeds/SearchSeeds.vue'
 export { default as SendInvite }       from './components/Seeds/SendInvite.vue';
 export { default as ViewOrganizations } from './components/Seeds/ViewOrganizations.vue';
 export { default as ViewSeeds }        from './components/Seeds/ViewSeeds.vue';
+
+// Offline-first messaging (powered by @oasisomniverse/web4-api/messaging)
+export { default as OASISMessaging } from './components/OASISMessaging/OASISMessaging.vue';
+export { default as OASISChatWidget } from './components/OASISChatWidget/OASISChatWidget.vue';
+export { useOASISMessaging, useOASISMessagingState } from './composables/useOASISMessaging';
