@@ -14,10 +14,11 @@ export type OASISMessagingController = MessagingController & { dispose(): void }
  * Creates and starts an offline-first messaging controller for the signed-in avatar (OASIS SSO / HerzID) and
  * exposes its state as a ref. Share `controller` with <OASISMessaging :controller> and <OASISChatWidget>.
  */
-export function useOASISMessaging(client: OASISClientLike, avatarId?: string): { controller: OASISMessagingController; state: Ref<MessagingState> } {
+export function useOASISMessaging(client: OASISClientLike, avatarId?: string,
+  options: { encryption?: 'off' | 'whenAvailable' | 'required' } = {}): { controller: OASISMessagingController; state: Ref<MessagingState> } {
   const id = avatarId || client.auth?.getSession?.()?.avatarId;
   if (!id) throw new Error('useOASISMessaging needs a signed-in client or an avatarId.');
-  const controller = messagingFromClient(client, id) as OASISMessagingController;
+  const controller = messagingFromClient(client, id, { encryption: options.encryption }) as OASISMessagingController;
   const state = shallowRef<MessagingState>(controller.getState());
   const unsubscribe = controller.subscribe((s) => { state.value = s; });
   onMounted(() => { void controller.start(); });
