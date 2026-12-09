@@ -256,7 +256,7 @@ See the full component matrix at **[oportal.oasisomniverse.one](https://oportal.
 
 Complete chat for any signed-in avatar (OASIS SSO / HerzID): conversations, groups, delivery and read receipts,
 typing, an offline banner, and a message outbox that sends when the network returns. Powered by
-`@oasisomniverse/web4-api/messaging` (>= 2.1.0).
+`@oasisomniverse/web4-api/messaging` (>= 2.2.0).
 
 ```vue
 <OASISMessaging :client="oasis" theme="oasis" />
@@ -266,6 +266,25 @@ typing, an offline banner, and a message outbox that sends when the network retu
 import { OASISMessaging, OASISChatWidget, useOASISMessaging } from '@oasisomniverse/vue';
 const { controller, state } = useOASISMessaging(oasis); // share with <OASISMessaging :controller="controller" />
 ```
+
+End-to-end encryption is **required by default**: `<OASISMessaging>`, `<OASISChatWidget>` and `useOASISMessaging`
+create their engine with `encryption: 'required'`, so content is encrypted for every device the recipient has published.
+A message to someone who has not published a device key yet is **not sent**: it stays in the conversation marked
+failed, with an error. Opt out only on purpose:
+
+| `encryption` prop / option | Behaviour |
+|---|---|
+| not set, or `'required'` | Never sends plain text (default). |
+| `'whenAvailable'` | Encrypts when every recipient has a device key, otherwise sends plain text. |
+| `'off'` | Plain text. For local tests only. |
+
+```vue
+<OASISMessaging :client="oasis" encryption="off" />   <!-- local test server only -->
+```
+```ts
+const { controller } = useOASISMessaging(oasis, undefined, { encryption: 'whenAvailable' });
+```
+An unknown value throws instead of falling back to a weaker mode. A shared `controller` keeps the mode it was created with.
 
 Theme with CSS variables: `--oasis-chat-bg`, `--oasis-chat-fg`, `--oasis-chat-accent`, `--oasis-chat-muted`,
 `--oasis-chat-bubble-own`, `--oasis-chat-bubble-other`, `--oasis-chat-border` (or `theme="oasis|dark|light"`).
