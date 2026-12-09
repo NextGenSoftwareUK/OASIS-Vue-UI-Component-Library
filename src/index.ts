@@ -146,3 +146,4 @@ export { default as ViewSeeds }        from './components/Seeds/ViewSeeds.vue';
 export { default as OASISMessaging } from './components/OASISMessaging/OASISMessaging.vue';
 export { default as OASISChatWidget } from './components/OASISChatWidget/OASISChatWidget.vue';
 export { useOASISMessaging, useOASISMessagingState } from './composables/useOASISMessaging';
+export { messagingEncryption, type OASISMessagingEncryption } from './composables/messagingEncryption';

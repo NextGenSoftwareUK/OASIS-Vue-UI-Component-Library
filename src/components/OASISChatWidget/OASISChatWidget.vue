@@ -18,10 +18,13 @@ import { computed, ref } from 'vue';
 import type { MessagingViewOptions } from '@oasisomniverse/web4-api/messaging';
 import OASISMessaging from '../OASISMessaging/OASISMessaging.vue';
 import { useOASISMessaging, type OASISClientLike } from '../../composables/useOASISMessaging';
+import type { OASISMessagingEncryption } from '../../composables/messagingEncryption';
 
 const props = withDefaults(defineProps<{
   client: OASISClientLike;
   avatarId?: string;
+  /** End-to-end encryption: 'required' (default), 'whenAvailable', or 'off' (local tests only). */
+  encryption?: OASISMessagingEncryption;
   position?: 'bottom-right' | 'bottom-left';
   defaultOpen?: boolean;
   theme?: MessagingViewOptions['theme'];
@@ -29,6 +32,6 @@ const props = withDefaults(defineProps<{
 }>(), { position: 'bottom-right', defaultOpen: false, theme: 'oasis' });
 
 const open = ref(props.defaultOpen);
-const { controller, state } = useOASISMessaging(props.client, props.avatarId);
+const { controller, state } = useOASISMessaging(props.client, props.avatarId, { encryption: props.encryption });
 const unread = computed(() => state.value.conversations.reduce((n, c) => n + c.unreadCount, 0));
 </script>
