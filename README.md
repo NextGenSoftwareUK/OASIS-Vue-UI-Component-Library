@@ -1,5 +1,7 @@
 # @oasisomniverse/vue — OASIS Vue UI Component Library
 
+> **Which server receives your users' passwords:** unless you say otherwise, these components use our public live server, `https://api.web4.oasisomniverse.one`. For dev, staging or your own OASIS, always pass `api-url` to each component.
+
 The Vue 3 UI component library for the [OASIS Platform](https://oasisomniverse.one). 126 components covering avatar SSO, karma, NFTs, quests, map, seeds, messaging, OApps, providers and more — ready to use in any Vue or Nuxt project.
 
 [![npm](https://img.shields.io/npm/v/@oasisomniverse/vue)](https://www.npmjs.com/package/@oasisomniverse/vue)

@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { OASISClient } from '@oasisomniverse/web4-api'
+// The WEB4 server to use. The default is our public live server.
+const props = withDefaults(defineProps<{ apiUrl?: string }>(), { apiUrl: 'https://api.web4.oasisomniverse.one' })
 const loading = ref(false); const error = ref(''); const sent = ref(false)
 async function resend() {
   loading.value = true; error.value = ''; sent.value = false
-  try { const oasis = new OASISClient({ baseUrl: 'https://api.web4.oasisomniverse.one' }); await (oasis.auth as any).resendVerificationEmail(); sent.value = true }
+  try { const oasis = new OASISClient({ baseUrl: props.apiUrl }); await (oasis.auth as any).resendVerificationEmail(); sent.value = true }
   catch (e: any) { error.value = e?.message ?? 'Failed to resend.' } finally { loading.value = false }
 }
 </script>
