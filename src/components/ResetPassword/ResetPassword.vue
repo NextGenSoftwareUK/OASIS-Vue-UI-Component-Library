@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { OASISClient } from '@oasisomniverse/web4-api'
+// The WEB4 server to use. The default is our public live server.
+const props = withDefaults(defineProps<{ apiUrl?: string }>(), { apiUrl: 'https://api.web4.oasisomniverse.one' })
 
 const emit = defineEmits<{ switchTo: [view: 'login'] }>()
 const password = ref(''); const confirmPassword = ref('')
@@ -12,7 +14,7 @@ async function submit() {
   if (password.value.length < 6) { error.value = 'Password must be at least 6 characters.'; return }
   loading.value = true; error.value = ''
   try {
-    const oasis = new OASISClient({ baseUrl: 'https://api.web4.oasisomniverse.one' })
+    const oasis = new OASISClient({ baseUrl: props.apiUrl })
     await (oasis.auth as any).resetPassword({ password: password.value })
     done.value = true
   } catch (e: any) { error.value = e?.message ?? 'Reset failed. Please try again.' }

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { OASISClient } from '@oasisomniverse/web4-api'
+// The WEB4 server to use. The default is our public live server.
+const props = withDefaults(defineProps<{ apiUrl?: string }>(), { apiUrl: 'https://api.web4.oasisomniverse.one' })
 interface AvatarResult { id: string; username: string; firstName: string; lastName: string; karma: number }
 const query = ref(''), loading = ref(false), error = ref(''), searched = ref(false)
 const results = ref<AvatarResult[]>([])
@@ -8,7 +10,7 @@ async function search() {
   if (!query.value.trim()) return
   loading.value = true; error.value = ''; searched.value = false; results.value = []
   try {
-    const oasis = new OASISClient({ baseUrl: 'https://api.web4.oasisomniverse.one' })
+    const oasis = new OASISClient({ baseUrl: props.apiUrl })
     const res: any = await (oasis.avatar as any).searchAvatars({ searchQuery: query.value })
     results.value = Array.isArray(res?.result) ? res.result : []
     searched.value = true
